@@ -93,11 +93,21 @@ npm test
 
 ## 💡 Qué aprendí
 
-[completar]
+## Qué aprendí
 
-- [completar]
-- [completar]
-- [completar]
+StockTouch lo construí con asistencia de IA (Claude Code). [Vengo de programar en C, C++, Java y Python en la facultad; este proyecto es en JavaScript.] Lo más valioso no fue escribir código, sino aprender a dirigir, revisar y desconfiar del código generado.
+
+**Que algo funcione no significa que sea seguro.** Una auditoría del proyecto encontró fallas que ninguna prueba manual mostraba: rutas que devolvían datos de otra tienda sin iniciar sesión, planes pagos que se activaban sin cobrar, un reset de demo que borraba la base y un límite de intentos que se esquivaba falseando `X-Forwarded-For`. Las cerré una por una, cada una con un test que fallaba antes del arreglo y pasaba después. Aprendí que un test que pasa no alcanza: tiene que probar el ataque.
+
+**El primer arranque también es código.** Revisando qué pasaba con una base vacía en producción, apareció una cuenta demo con clave conocida que se creaba sola. También que una sucursal sin PIN recibía "1234" y que las credenciales de WhatsApp de cada tienda estaban en texto plano: ahora se cifran con AES-256-GCM y se migran solas al arrancar.
+
+**El tiempo es más difícil de lo que parece.** El servidor fechaba en UTC y los locales cierran pasada la medianoche, así que un cierre de la 1 de la mañana caía en el día equivocado. Hoy el "día operativo" corta a las 05:00 en hora de Argentina. En el camino apareció un error clásico de JavaScript: `Number(valor) || 0` trata un `0` puesto a propósito como si no existiera.
+
+**Offline-first exige pensar en los reintentos.** Los cierres sin conexión van a una cola en la tablet. Hubo que garantizar que no se pierdan si la sesión vence, que un reintento no duplique registros y que dos cierres del mismo día no se pisen.
+
+**Probar como un cliente nuevo encuentra otra clase de errores.** Una prueba automatizada que se registra desde cero en tablet y celular encontró que un insumo nuevo quedaba asignado al primer proveedor de la lista: el pedido de vasos le iba a llegar a la proveedora de lácteos. Y que el primer día, sin historial, la app no mostraba nada útil. La solución fue de producto: alertar con un botón de WhatsApp, sin mandar mensajes automáticos con datos insuficientes.
+
+**Entregar software es más que el código.** Para venderlo armé las licencias, separé un repo privado de esta vitrina pública, generé el paquete con `git archive` y lo probé descomprimido desde cero. También aprendí a recuperar una rama borrada con el reflog y por qué no conviene reescribir el historial.
 
 ---
 
